@@ -4,4 +4,4 @@ POP-11 was the teaching language of Poplog, used for AI courses at Sussex, Birmi
 
 # - title: Top-level API
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
