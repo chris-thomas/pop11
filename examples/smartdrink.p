@@ -21,12 +21,13 @@ vars coffee = 0;
 vars choc = 0;
 vars sugar = 0;
 vars milk = 0;
+vars money = 0;
 
 ;;; This loads all of the data on the amount of each drink remaining in the machine.
 
 datafile('milk') -> milk;
 datafile('cola1') -> cola1;
-datafile('orange') -> orange;
+datafile('orange1') -> orange1;
 datafile('tea') -> tea;
 datafile('coffee') -> coffee;
 datafile('choc') -> choc;
@@ -225,7 +226,6 @@ readline() -> choice;
                 endif;
             endif;
 
-            orange();
 
         enddefine;
 
@@ -341,7 +341,7 @@ lvars key;
                 50 -> orange1;
             elseif temp1 matches [== cola ==] then
                 50 -> cola1;
-            elseif temp1 matches [== chococlate ==] then
+            elseif temp1 matches [== chocolate ==] then
                 50 -> choc;
             elseif temp1 matches [== milk ==] then
                 50 -> milk;
@@ -354,7 +354,8 @@ npr('Please enter Password');
 readline() -> key;
     if key = [101] then
         npr('Password Verified');
-        fill_up()
+        fill_up();
+        save();
     else
         npr('INTRUDER ALERT - Your Password has been rejected');
         npr('Heres something to cheer you up');
