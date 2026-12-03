@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+tags
+target/
+dist/
+build/
+_docs/
+.venv/
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+Cargo.lock
+*:Zone.Identifier
+
+# Solveit dialogs the package grew from
+/pop-11.ipynb
+/pop11_emulator.ipynb

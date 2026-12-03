@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pop11"
+dynamic = ["version"]
+description = "A POP-11 interpreter in Python, enough to run classic AI teaching programs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "Chris Thomas", email = "cdt@christhomas.co.uk"}]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
+dependencies = []
+
+[project.scripts]
+pop11 = "pop11.interp:main"
+
+[project.optional-dependencies]
+dev = ["fastship"]
+
+[project.urls]
+Homepage = "https://github.com/chris-thomas/pop11"
+Documentation = "https://chris-thomas.github.io/pop11/"
+Repository = "https://github.com/chris-thomas/pop11"
+Issues = "https://github.com/chris-thomas/pop11/issues"
+
+[project.entry-points.fastship]
+pop11 = "pop11._modidx:d"
+
+[tool.fastship]
+lib-path = "pop11"
+to-meta = ["export"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pop11.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pop11"]
